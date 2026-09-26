@@ -4,16 +4,20 @@
 set -e
 
 INSTALL_DIR="$HOME/.local/bin"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo "Installing business-debug-wrappers..."
 
 # Create install directory
 mkdir -p "$INSTALL_DIR"
 
-# Create wrapper script
-cat > "$INSTALL_DIR/business-debug" << 'EOF'
+# Create wrapper script.
+# Path resolved from this script's own location; was hardcoded to
+# $HOME/Projects/security/business-debug-wrappers, which does not exist
+# on this machine and made the wrapper fail on first run.
+cat > "$INSTALL_DIR/business-debug" << EOF
 #!/bin/bash
-exec python3 "$HOME/Projects/security/business-debug-wrappers/debug_wrapper.py" "$@"
+exec python3 "$SCRIPT_DIR/debug_wrapper.py" "\$@"
 EOF
 
 chmod +x "$INSTALL_DIR/business-debug"
